@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3b229">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Demo de café: La Mesa Coja | JATC.DEV</title>
+<meta name="description" content="Página de demostración de JATC.DEV. La Mesa Coja es un café inventado.">
+<style>
+@font-face{font-family:Shrikhand;src:url(fonts/shrikhand.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Karla;src:url(fonts/karla.woff2) format('woff2');font-weight:400 700;font-display:swap}
+.jd{background:#1f2228;color:#e8eaee;font-size:15px;line-height:1.3;position:relative;z-index:5}
+.jd>div{width:min(1240px,100% - 32px);margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;min-height:48px}
+.jd p{margin:0 auto 0 0;padding:8px 0}.jd a{color:inherit;display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px}
+@media(max-width:640px){.jd a+a{display:none}.jd>div{flex-wrap:nowrap}}
+.jf{background:#1f2228;color:#e8eaee;padding:clamp(40px,6vw,72px) 0;font-size:17px;line-height:1.5}
+.jf>div{width:min(1240px,100% - 32px);margin:auto;display:grid;gap:26px 60px}
+.jf h2{all:unset;display:block;font-size:26px;font-weight:700;line-height:1.2;margin-bottom:10px}.jf p{margin:0 0 10px;max-width:58ch}
+.jf a.c{display:inline-flex;align-items:center;min-height:52px;padding:0 74px 0 22px;margin-top:8px;background:#e8eaee;color:#1f2228;font-weight:700;text-decoration:none;clip-path:polygon(0 0,100% 0,calc(100% - 65px) 100%,0 100%)}
+.jf a.c:focus-visible{text-decoration:underline;outline:0}.jf li{margin:0 0 6px}.jf ul{margin:0;padding:0 0 0 20px}
+@media(min-width:820px){.jf>div{grid-template-columns:1fr}}
+
+:root{color-scheme:light;--mos:#f3b229;--vino:#561130;--rosa:#f8c5bb;--esm:#0e6353;--hueso:#fff6e8}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--mos);color:var(--vino);font:18px/1.5 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}p{margin:0}
+.w{width:min(1180px,100% - 32px);margin:auto}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+/* baldosa del piso */
+.piso{height:74px;background:conic-gradient(var(--vino) 25%,var(--hueso) 0 50%,var(--vino) 0 75%,var(--hueso) 0) 0 0/74px 74px}
+.port{overflow:hidden;background:var(--mos)}
+.port .w{display:grid;align-items:end;gap:10px}
+.port header{padding:34px 0 0}.marca{font:400 26px/1 Shrikhand,serif;display:inline-block;transform:rotate(-4deg);margin-bottom:28px}
+h1{font-size:clamp(50px,14vw,112px);letter-spacing:-.01em}h1 span{display:block}h1 .c{transform:rotate(-3.2deg);transform-origin:0 100%;transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+.firme h1 .c{transform:none}
+.port p{font-size:20px;max-width:34ch;margin:22px 0 24px}
+.ir{display:inline-flex;align-items:center;min-height:54px;padding:0 26px;background:var(--vino);color:var(--hueso);font-weight:700;font-size:19px;text-decoration:none;border-radius:27px}
+.ir:hover{background:var(--esm)}
+.mesa{position:relative;margin-top:6px}.mesa svg{display:block;width:100%;max-width:600px;margin:auto;overflow:visible}
+.tabla{transform-origin:330px 470px;transform:rotate(-5deg);transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+@media(prefers-reduced-motion:no-preference){.tabla{animation:baila 2.6s ease-in-out infinite}}
+@keyframes baila{0%,60%,100%{transform:rotate(-5deg)}20%{transform:rotate(-1deg)}32%{transform:rotate(-5.6deg)}42%{transform:rotate(-4.4deg)}}
+.firme .tabla{transform:none;animation:none}.serv{opacity:0;transform:translate(-60px,30px);transition:.5s}.firme .serv{opacity:1;transform:none}
+.cuna{position:absolute;left:0;bottom:24px;min-height:50px;padding:8px 18px;border:3px solid var(--vino);background:var(--hueso);font-weight:700;border-radius:4px;transform:rotate(-3deg)}.cuna:hover{background:#f7f6f2}
+@media(min-width:900px){.port .w{grid-template-columns:1.02fr 1fr}.port header{padding:52px 0 64px}.marca{margin-bottom:60px}.cuna{left:-20px}}
+/* carta */
+.carta{background:var(--rosa);padding:clamp(56px,8vw,104px) 0}
+h2{font-size:clamp(42px,8vw,76px)}.carta .int{max-width:44ch;margin:14px 0 40px}
+.tabs{display:grid;gap:26px}@media(min-width:900px){.tabs{grid-template-columns:1.1fr 1fr;align-items:start;gap:34px}.tabs>:nth-child(2){margin-top:-90px}.tabs>:nth-child(3){grid-column:2;margin-top:-6px}.tabs>:nth-child(1){grid-row:1/3}}
+.cat{background:var(--b);color:var(--t);padding:26px 22px 20px;border-radius:6px}.cat:nth-child(1){--b:var(--vino);--t:var(--hueso);rotate:-1deg}.cat:nth-child(2){--b:var(--esm);--t:var(--hueso);rotate:1deg}.cat:nth-child(3){--b:var(--mos);--t:var(--vino);rotate:-.7deg}
+.cat h3{font-size:36px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:end}.cat h3 svg{width:74px;height:54px;flex:none;overflow:visible}
+.cat ul{list-style:none;margin:0;padding:0}.cat li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:13px 0;border-top:2px solid color-mix(in srgb,var(--t) 30%,transparent)}
+.cat b{font-size:20px;line-height:1.2;display:block}.cat small{font-size:16px;line-height:1.35;display:block}.cat .p{font-weight:700;font-size:18px;display:block;margin-top:3px;font-variant-numeric:tabular-nums}
+.paso{display:flex;align-items:center}.paso button{width:46px;height:46px;border:0;border-radius:50%;background:var(--t);color:var(--b);font-size:26px;line-height:1;font-weight:700}.paso button[hidden]{display:none}.paso output{width:38px;text-align:center;font-weight:700;font-size:20px}
+.cat:nth-child(1) li b{font-size:23px}
+/* pedido */
+.ped{background:var(--esm);color:var(--hueso);padding:clamp(56px,8vw,104px) 0}.ped .w{display:grid;gap:36px}@media(min-width:900px){.ped .w{grid-template-columns:1fr 440px;gap:80px;align-items:start}}
+.com{background:var(--hueso);color:var(--vino);padding:26px 22px 34px;rotate:-1.2deg;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/22px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/22px 100%}
+.com h3{font-size:28px;margin-bottom:12px}.com dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 14px}.com dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}.com .t{border-top:3px solid;padding-top:10px;margin-top:6px;font-weight:700;font-size:23px}
+fieldset{border:0;padding:0;margin:26px 0 22px}legend{padding:0;font-weight:700;font-size:20px;margin-bottom:10px}
+.op{display:flex;flex-wrap:wrap;gap:10px}.op label{position:relative;min-height:48px;padding:10px 20px;border:2px solid;border-radius:25px;font-weight:700}.op input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.op label:has(:checked){background:var(--mos);color:var(--vino);border-color:var(--mos)}.op label:has(:focus-visible){outline:3px solid;outline-offset:3px}
+.pide{border:0;min-height:56px;padding:0 28px;border-radius:28px;background:var(--mos);color:var(--vino);font-weight:700;font-size:20px}.pide:disabled{opacity:.55;cursor:default}
+.chat{margin-top:26px;background:#e9dccb;color:#2a1a12;padding:18px;border-radius:14px;max-width:460px}.chat p:first-child{background:#d6f5c4;padding:12px 14px;border-radius:12px 12px 2px 12px;white-space:pre-line;margin-left:12%}.chat p+p{margin-top:12px;font-size:16px}
+/* visita */
+.vis{background:var(--hueso);padding:clamp(56px,8vw,104px) 0}.vis .w{display:grid;gap:34px 70px}@media(min-width:900px){.vis .w{grid-template-columns:1fr 1fr}}
+.vis table{border-collapse:collapse;width:100%;font-size:20px}.vis td,.vis th{padding:12px 0;border-top:2px solid var(--rosa);text-align:left}.vis td{text-align:right}
+.vis address{font-style:normal;font-size:20px;margin-top:18px}
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:9;display:flex;justify-content:space-between;align-items:center;min-height:58px;padding:0 24px;border-radius:29px;background:var(--vino);color:var(--hueso);font-weight:700;font-size:19px;text-decoration:none;max-width:520px;margin:auto;border:2px solid var(--hueso)}.bar[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head><body>
+<div class="jd"><div><p>Demo de JATC.DEV, negocio inventado</p><a href="https://jatc.dev/#demos">Volver</a><a href="https://jatc.dev/#cotizar-pagina">Cotizar una página así</a></div></div>
+<main>
+<div class="port" id="port"><div class="w">
+<header><div class="marca">La Mesa Coja</div>
+<h1><span class="c">La mesa cojea.</span><span>El café no.</span></h1>
+<p>Café de barrio, de lunes a sábado. Pan del día y una mesa que nadie ha querido arreglar.</p>
+<a class="ir" href="#carta">Ver la carta</a></header>
+<div class="mesa"><svg viewBox="0 0 640 500" aria-hidden="true">
+<g class="serv"><path fill="#fff6e8" d="M118 478h64v22h-64z"/><path fill="#f8c5bb" d="M118 484h64v5h-64zM118 493h64v3h-64z"/></g>
+<g class="tabla"><path fill="#0e6353" d="M138 214h22l12 264h-26zM470 214h22l10 286h-26z"/><path fill="#0a4c40" d="M170 330h304v14H170z"/>
+<rect x="60" y="188" width="520" height="34" rx="17" fill="#561130"/><rect x="60" y="188" width="520" height="12" rx="6" fill="#7c2147"/>
+<g><ellipse cx="236" cy="188" rx="104" ry="13" fill="#fff6e8"/><path fill="#fff6e8" d="M166 88h140c0 62-22 96-70 96s-70-34-70-96z"/><path fill="none" stroke="#fff6e8" stroke-width="16" d="M302 104c44-8 46 48-10 52"/><ellipse cx="236" cy="88" rx="70" ry="13" fill="#0e6353"/><ellipse cx="236" cy="90" rx="60" ry="9" fill="#2b0d10"/><path fill="#0e6353" d="M170 116h132l-3 10H173z"/></g>
+<g><path fill="#fff6e8" d="M366 176h176l-14 14H380z"/><path fill="#c9661f" d="M384 176c0-50 34-74 72-74s70 24 70 74z"/><path fill="#e88a35" d="M398 172c2-38 26-58 56-58 22 0 34 8 44 22-30-8-64 4-78 36z"/><path stroke="#8f3f12" stroke-width="6" stroke-linecap="round" d="M438 128l-14 34M468 124l-6 40M494 134l4 32"/></g>
+<path fill="none" stroke="#fff6e8" stroke-width="9" stroke-linecap="round" d="M212 58c-16-18 14-26 0-46M250 58c-16-18 14-26 0-46"/></g></svg>
+<button class="cuna" id="cuna" type="button" aria-pressed="false">Ponerle una servilleta</button></div>
+</div><div class="piso"></div></div>
+
+<section class="carta" id="carta"><div class="w"><h2>La carta</h2><p class="int">Suma lo que quieras y arma el pedido. Los precios son de ejemplo.</p><div class="tabs" id="tabs"></div></div></section>
+
+<section class="ped" id="pedido"><div class="w"><div><h2>Tu pedido</h2>
+<fieldset><legend>¿Cómo lo quieres?</legend><div class="op"><label><input type="radio" name="como" value="Paso a recogerlo" checked>Paso a recogerlo</label><label><input type="radio" name="como" value="Lo tomo en la mesa">Lo tomo en la mesa</label></div></fieldset>
+<button class="pide" id="pide" type="button" disabled>Pedir por WhatsApp</button>
+<div id="chat" aria-live="polite"></div></div>
+<div class="com"><h3>Comanda</h3><dl id="com"></dl></div></div></section>
+
+<section class="vis"><div class="w"><div><h2>Ven a cojear</h2><address>Calle Inventada 12-34<br>300 000 0000</address><p>La dirección y el teléfono son de mentira, como el café.</p></div>
+<table><tbody><tr><th scope="row">Lunes a viernes</th><td>6:30 a. m. a 7 p. m.</td></tr><tr><th scope="row">Sábado</th><td>7 a. m. a 5 p. m.</td></tr><tr><th scope="row">Domingo</th><td>Descansa la mesa</td></tr></tbody></table></div></section>
+<div class="piso"></div>
+</main>
+<a class="bar" id="bar" href="#pedido" hidden><span id="bn"></span><span>Ver pedido</span></a>
+<section class="jf"><div><div><h2>Demo de JATC.DEV</h2><p>El negocio, sus precios y sus datos son inventados. Nada de lo que escribas o elijas aquí se envía ni se guarda.</p><a class="c" href="https://jatc.dev/#cotizar-pagina">Cotizar una página así</a></div></div></section>
+<script>
+{
+const $=i=>document.getElementById(i),C=[
+['Café','<path fill="#fff6e8" d="M8 10h42c0 26-6 40-21 40S8 36 8 10z"/><path fill="none" stroke="#fff6e8" stroke-width="6" d="M48 16c18-3 18 20-4 20"/><path fill="#f3b229" d="M8 18h42v6H9z"/>',[['Tinto','En prensa francesa, molido al momento.',2500],['Café con leche','En pocillo esmaltado.',4500],['Capuchino','Con canela si la pides.',6500],['Filtrado','El grano de la semana, sin afán.',8000],['Café frío con naranja','Para el sol de las dos.',8500]]],
+['Pan','<path fill="#f3b229" d="M4 50C4 20 20 8 38 8s34 12 34 42z"/><path stroke="#561130" stroke-width="4" stroke-linecap="round" d="M28 20l-8 22M42 18l-3 24M56 24l3 18"/>',[['Almojábana','Sale a las 7 y a las 4.',3000],['Pandebono','Se acaba temprano.',3000],['Croissant de guayaba','Con queso adentro.',5500]]],
+['Lo demás','<path fill="#0e6353" d="M18 6h40l-6 46H24z"/><path fill="#fff6e8" d="M22 20h32l-3 26H25z"/><path stroke="#561130" stroke-width="5" d="M42 24l10-30"/>',[['Limonada de panela','Con limón de verdad.',5500],['Torta de zanahoria','Una tajada seria.',7000]]]];
+const n={},I=C.flatMap(c=>c[2]),pe=v=>'$'+String(v).replace(/\B(?=(\d{3})+$)/g,'.');
+$('tabs').innerHTML=C.map(([t,s,l])=>`<div class="cat"><h3>${t}<svg viewBox="0 0 76 54" aria-hidden="true">${s}</svg></h3><ul>${l.map(x=>{const i=I.indexOf(x);return`<li><div><b>${x[0]}</b><small>${x[1]}</small><span class="p">${pe(x[2])}</span></div><div class="paso"><button type="button" data-i="${i}" data-d="-1" aria-label="Quitar ${x[0]}" hidden>−</button><output id="o${i}"></output><button type="button" data-i="${i}" data-d="1" aria-label="Sumar ${x[0]}">+</button></div></li>`}).join('')}</ul></div>`).join('');
+const pinta=()=>{const l=I.map((x,i)=>[x,n[i]||0]).filter(x=>x[1]),t=l.reduce((a,[x,q])=>a+x[2]*q,0),q=l.reduce((a,x)=>a+x[1],0);
+$('com').innerHTML=l.length?l.map(([x,k])=>`<dt>${k} × ${x[0]}</dt><dd>${pe(x[2]*k)}</dd>`).join('')+`<dt class="t">Total</dt><dd class="t">${pe(t)}</dd>`:'<dt>Todavía no hay nada. La carta está arriba.</dt>';
+$('pide').disabled=!q;$('bar').hidden=!q;$('bn').textContent=q+(q===1?' producto, ':' productos, ')+pe(t);$('chat').innerHTML='';return{l,t}};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;n[i]=Math.max(0,Math.min(20,(n[i]||0)+ +b.dataset.d));$('o'+i).textContent=n[i]||'';const m=b.parentNode.firstElementChild;if(!n[i]&&b===m)b.parentNode.lastElementChild.focus();m.hidden=!n[i];pinta()});
+$('pide').addEventListener('click',()=>{const{l,t}=pinta();$('chat').innerHTML=`<div class="chat"><p>${'Hola, quiero pedir:\n'+l.map(([x,k])=>k+' × '+x[0]).join('\n')+'\nTotal: '+pe(t)+'\n'+document.querySelector('[name=como]:checked').value+'.'}</p><p>Así le llegaría al café. Esto es una demo: no se envió nada.</p></div>`});
+document.querySelectorAll('[name=como]').forEach(r=>r.addEventListener('change',pinta));
+$('cuna').addEventListener('click',()=>{const f=$('port').classList.toggle('firme');$('cuna').textContent=f?'Quitar la servilleta':'Ponerle una servilleta';$('cuna').setAttribute('aria-pressed',f)});
+new IntersectionObserver(e=>{$('bar').style.visibility=e[0].isIntersecting?'hidden':''}).observe($('pedido'));
+pinta();
+}
+</script>
+</body>
+</html>
